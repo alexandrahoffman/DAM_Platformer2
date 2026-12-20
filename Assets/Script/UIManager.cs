@@ -14,4 +14,18 @@ public class UIManager : MonoBehaviour
 
         Debug.Log("Hai " + playerCoins + " monete!");
     }
+    public int GetCoins()
+    {
+        return playerCoins;
+    }
+    public bool RemoveCoins(int quantity)
+    {
+        if (playerCoins >= quantity)
+        {
+            playerCoins -= quantity;
+            return true;
+        }
+        else
+            return false;
+    }
 }

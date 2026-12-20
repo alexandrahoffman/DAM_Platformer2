@@ -9,5 +9,6 @@ public class CameraFollow : MonoBehaviour
     {
         Vector3 targetPosition = new Vector3(playerTransform.position.x, playerTransform.position.y, -10) + offset;
         Vector3 vettore = Vector3.Lerp (transform.position, targetPosition, speed * Time.deltaTime);
+        transform.position = vettore;
     }
 }

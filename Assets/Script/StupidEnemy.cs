@@ -11,25 +11,33 @@ public class StupidEnemy : MonoBehaviour
     bool isMovingRight;
 
     float currentSpeed = 0;
-    private void Start()
+    SpriteRenderer renderer2d;
+    private void Awake()
+    {
+        renderer2d = GetComponent<SpriteRenderer>();
+    }
+    protected void Start()
     {
         currentSpeed = speedX;
         isMovingRight = true;
     }
-    private void Update()
+    protected void Update()
     {
-        if (isMovingRight && transform.position.x > maxX)
+        if (currentSpeed > 0 && transform.position.x > maxX)
         {
             currentSpeed = -speedX;
-            isMovingRight = false;
+            if (renderer2d != null)
+            renderer2d.flipX = true;
+          
         }
-        else if (!isMovingRight && transform.position.x < minX)
+        else if (currentSpeed < 0 && transform.position.x < minX)
         {
             currentSpeed = speedX;
-            isMovingRight = true;
+            if (renderer2d != null)
+            renderer2d.flipX = false;
         }
     }
-    public void FixedUpdate()
+    public virtual void FixedUpdate()
     {
         body2D.linearVelocityX = currentSpeed;
     }

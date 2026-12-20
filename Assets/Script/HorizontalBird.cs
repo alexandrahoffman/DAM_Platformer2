@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class HorizontalBird : MonoBehaviour
+public class HorizontalBird : StupidEnemy
 {
-    public Rigidbody2D body2d;
+
     public float oscillationTime = 1;
     public float oscillationSpeed = 2;
 
@@ -10,6 +10,7 @@ public class HorizontalBird : MonoBehaviour
   
     bool oscillationUp = true;
 
+   
     public float minX = 0;
     public float maxX = 4;
     public float speedX = 2;
@@ -32,10 +33,10 @@ public class HorizontalBird : MonoBehaviour
             currentSpeed = speedX;
         }
     }
-
-    void FixedUpdate()
+    
+    public override void FixedUpdate()
     {
-     
+        base.FixedUpdate();
         waveTimer += Time.fixedDeltaTime;
         if (waveTimer >= oscillationTime)
         {
@@ -43,9 +44,9 @@ public class HorizontalBird : MonoBehaviour
             oscillationUp = !oscillationUp;
         }
           if (oscillationUp )
-        body2d.linearVelocityY = 2;
+        body2D.linearVelocityY = 2;
         else
-        body2d.linearVelocityY = -2;
-        body2d.linearVelocityX = currentSpeed;
+        body2D.linearVelocityY = -2;
+        body2D.linearVelocityX = currentSpeed;
     }
 }
